@@ -45,7 +45,7 @@ namespace Shop.Controllers
                 Price = 15000,
                 Category = "Electronics",
                 Description = "Modern smartphone with a high quality display.",
-                ImageUrl = "/images/phone.jpg"
+                ImageUrl = "/images/phone.jpeg"
             },
 
             new Product
@@ -58,33 +58,43 @@ namespace Shop.Controllers
                 ImageUrl = "/images/headphones.jpg"
             }
         };
-        
 
-       public IActionResult Index(string search, string category)
-{
-    List<Product> filteredProducts = products;
+        public IActionResult Index(string search, string category)
+        {
+            List<Product> filteredProducts = products;
 
-    if (!string.IsNullOrEmpty(search))
-    {
-        filteredProducts = filteredProducts
-            .Where(p => p.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
-            .ToList();
-    }
+            if (!string.IsNullOrEmpty(search))
+            {
+                filteredProducts = filteredProducts
+                    .Where(p => p.Name.Contains(search, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
 
-    if (!string.IsNullOrEmpty(category))
-    {
-        filteredProducts = filteredProducts
-            .Where(p => p.Category == category)
-            .ToList();
-    }
+            if (!string.IsNullOrEmpty(category))
+            {
+                filteredProducts = filteredProducts
+                    .Where(p => p.Category == category)
+                    .ToList();
+            }
 
-    ViewBag.Categories = products
-        .Select(p => p.Category)
-        .Distinct()
-        .ToList();
+            ViewBag.Categories = products
+                .Select(p => p.Category)
+                .Distinct()
+                .ToList();
 
-    return View(filteredProducts);
-}
+            return View(filteredProducts);
+        }
 
+        public IActionResult Details(int id)
+        {
+            Product? product = products.FirstOrDefault(p => p.Id == id);
+
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            return View(product);
+        }
     }
 }
